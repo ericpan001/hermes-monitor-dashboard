@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mac mini × Hermes Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Web 監控儀表板</p>
+        <h1>Mac mini × Hermes Agent Dashboard</h1>
+        <p class="subtitle">即時觀察系統資源、Hermes 版本、模型使用情況、token 統計與程序狀態。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn">立即刷新</button>
+        <div class="stamp">
+          <span>最後更新</span>
+          <strong id="lastUpdated">載入中…</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid cards-4" id="summaryCards"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Hermes 狀態總覽</h2>
+          <span id="gatewayBadge" class="badge">讀取中</span>
+        </div>
+        <div class="grid cards-3" id="hermesMeta"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Token 統計</h2>
+          <span class="muted">24h / 7d / 30d</span>
+        </div>
+        <div class="grid cards-3" id="tokenCards"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>歷史折線圖</h2>
+          <span class="muted">根據 Hermes session database 自動生成</span>
+        </div>
+        <div class="grid two-col charts-grid">
+          <div class="metric-block">
+            <h3>最近 30 天 Tokens</h3>
+            <div id="dailyChart" class="chart-box"></div>
+          </div>
+          <div class="metric-block">
+            <h3>最近 24 小時 Tokens</h3>
+            <div id="hourlyChart" class="chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>模型使用分布</h2>
+          <span class="muted">依累積 token 排序</span>
+        </div>
+        <div class="grid cards-3" id="modelCards"></div>
+      </section>
+
+      <section class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>系統資源</h2>
+            <span class="muted" id="hostInfo"></span>
+          </div>
+          <div id="systemStats" class="stack"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Hermes 程序</h2>
+            <span class="muted">目前機器上相關進程</span>
+          </div>
+          <div id="hermesProcesses" class="stack"></div>
+        </div>
+      </section>
+
+      <section class="grid two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>近期 Session</h2>
+            <span class="muted">最近 12 筆</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>來源</th>
+                  <th>模型</th>
+                  <th>標題</th>
+                  <th>Tokens</th>
+                  <th>開始時間</th>
+                </tr>
+              </thead>
+              <tbody id="sessionTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>高負載程序</h2>
+            <span class="muted">依 CPU 排序</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>程序</th>
+                  <th>CPU%</th>
+                  <th>MEM%</th>
+                  <th>RSS</th>
+                </tr>
+              </thead>
+              <tbody id="processTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Hermes 詳細輸出</h2>
+          <span class="muted">`hermes status --all`</span>
+        </div>
+        <pre id="rawStatus" class="terminal-box">載入中…</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
