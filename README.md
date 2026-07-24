@@ -1,5 +1,7 @@
 # Hermes Monitor Dashboard
 
+[繁體中文說明](README.zh-TW.md)
+
 A lightweight, self-hosted dashboard for monitoring a **macOS host** and a local [Hermes Agent](https://github.com/NousResearch/hermes-agent) runtime.
 
 > **Privacy note** — this dashboard can expose host metrics, local IP addresses, Hermes session metadata, model usage, and gateway status. Keep it private. Do not publish it on the internet without HTTPS and authentication.
