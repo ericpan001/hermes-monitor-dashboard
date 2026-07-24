@@ -1,6 +1,7 @@
-# Secrets
-.env.dashboard
+# Secrets and local configuration
 .env
+.env.*
+!.env.example
 
 # Runtime logs
 *.log
